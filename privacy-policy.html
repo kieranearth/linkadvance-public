@@ -12,12 +12,12 @@
 </head>
 <body>
   <h1>Privacy Policy — LinkAdvance</h1>
-  <p><strong>Last updated:</strong> December 20, 2026</p>
+  <p><strong>Last updated:</strong> December 21, 2026</p>
   <p>LinkAdvance is a GBA-compatible emulator for Android, built on the open-source mGBA core, with direct peer-to-peer (P2P) link-cable support. This policy explains what data the app handles and where it goes.</p>
   <h2>1. Local Data</h2>
   <p>Your ROMs, <code>.sav</code> files, auto-resume save states, optional custom BIOS, and settings are stored locally on your device. LinkAdvance does not upload ROM or BIOS files. During a Link session, your <code>.sav</code> is sent directly to your connected peer for deterministic link emulation.</p>
   <h2>2. Optional Google Sign-In &amp; Firebase</h2>
-  <p>If you sign in with Google, LinkAdvance stores your Google UID, display name, email, photo URL, chosen <code>@username</code>, Friend Code, friendships, and temporary WebRTC signaling metadata (including room codes) in Firebase Auth &amp; Cloud Firestore.</p>
+  <p>If you sign in with Google, LinkAdvance stores your Google UID, display name, photo URL, chosen <code>@username</code>, Friend Code, friendships, players you block, and temporary WebRTC signaling metadata (including room codes) in Firebase Auth &amp; Cloud Firestore. Other signed-in players can see your display name, photo, <code>@username</code> and Friend Code. Your email address is not shown to other players: your profile stores only a one-way hash of it, so someone who already knows your exact address can find you. If you report a player, the report (both user IDs, the reason and any details you type) is stored for the developer to review.</p>
   <p>To connect two phones over the internet, WebRTC exchanges connection details called ICE candidates, which contain each phone's public and local IP addresses and ports. When you use rooms or friend invites, these are written briefly to Cloud Firestore so the other player's phone can read them. They are readable only by the two players in that room, carry an expiry time, and are deleted when the room closes, on the next app launch, or automatically by Firestore's time-to-live policy where enabled.</p>
   <h2>3. Optional Google Drive Save Sync</h2>
   <p>If you choose <strong>Drive Export</strong> or <strong>Drive Import</strong>, LinkAdvance requests only the minimal <code>drive.file</code> scope to access its own <strong>LinkAdvance Saves</strong> folder and <code>.sav</code> files. LinkAdvance cannot see or modify any other files in your Google Drive.</p>
