@@ -23,4 +23,8 @@ The files in `mgba-0.10.5/` keep their own copyright and licence notices. Third-
 - Privacy policy: `privacy-policy.html`
 - Account deletion: `delete-account.html`
 
-The website pages are © the LinkAdvance developer. They are not covered by the MPL.
+## Licence
+
+**Only the `mgba-0.10.5/` folder is open source**, under the Mozilla Public License 2.0 (see `mgba-0.10.5/LICENSE`).
+
+Everything else in this repository (`README.md`, `index.html`, `privacy-policy.html`, `delete-account.html`) is © 2026 LinkAdvance. **All rights reserved.** No licence is granted to copy, modify or redistribute these files. The LinkAdvance app and its source code are proprietary and are not published here.

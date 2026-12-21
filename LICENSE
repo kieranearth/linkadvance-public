@@ -1,0 +1,7 @@
+Copyright (c) 2026 LinkAdvance. All rights reserved.
+
+This applies to every file in this repository outside the mgba-0.10.5/ folder.
+No licence is granted to copy, modify or redistribute those files.
+
+The mgba-0.10.5/ folder contains mGBA by Jeffrey Pfau and contributors and is
+licensed under the Mozilla Public License 2.0; see mgba-0.10.5/LICENSE.
