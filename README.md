@@ -4,7 +4,7 @@ This repository holds the public parts of **LinkAdvance**, a GBA-compatible emul
 
 | Path | What it is |
 | --- | --- |
-| `index.html`, `privacy-policy.html`, `delete-account.html` | The app's website, privacy policy and account deletion page, served with GitHub Pages. |
+| `index.html`, `privacy-policy.html`, `delete-account.html`, `assets/` | The app's website, privacy policy and account deletion page, served with GitHub Pages. |
 | `mgba-0.10.5/` | The source code of the mGBA emulator core used in LinkAdvance, published under the Mozilla Public License 2.0. |
 
 ## mGBA source code (MPL-2.0)
@@ -27,4 +27,6 @@ The files in `mgba-0.10.5/` keep their own copyright and licence notices. Third-
 
 **Only the `mgba-0.10.5/` folder is open source**, under the Mozilla Public License 2.0 (see `mgba-0.10.5/LICENSE`).
 
-Everything else in this repository (`README.md`, `index.html`, `privacy-policy.html`, `delete-account.html`) is © 2026 LinkAdvance. **All rights reserved.** No licence is granted to copy, modify or redistribute these files. The LinkAdvance app and its source code are proprietary and are not published here.
+The Roboto Flex font in `assets/roboto-flex-latin.woff2` is by The Roboto Flex Project Authors, under the SIL Open Font License 1.1 (see `assets/roboto-flex-OFL.txt`).
+
+Everything else in this repository (`README.md`, `index.html`, `privacy-policy.html`, `delete-account.html` and the rest of `assets/`) is © 2026 LinkAdvance. **All rights reserved.** No licence is granted to copy, modify or redistribute these files. The LinkAdvance app and its source code are proprietary and are not published here.

@@ -4,22 +4,316 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LinkAdvance</title>
+  <meta name="description" content="LinkAdvance is a handheld emulator for Android built for link play. Link with a friend across the internet or on the same Wi-Fi, with up to 4 players.">
+  <meta name="theme-color" content="#131119">
+  <meta property="og:title" content="LinkAdvance: link up and play together">
+  <meta property="og:description" content="A handheld emulator for Android built for link play, online or on the same Wi-Fi.">
+  <meta property="og:image" content="assets/icon-192.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="preload" href="assets/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1e1e2e; }
-    h1, h2 { color: #2d236f; }
-    code { background: #f1f0f8; padding: 2px 6px; border-radius: 4px; }
+    /* Hero */
+    .hero { padding: 40px 0 24px; }
+    .hero-card { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 24px; background: var(--surface-container-low); border-radius: var(--shape-xxl); padding: 64px 0 0 64px; min-height: 620px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; background: var(--tertiary-container); color: var(--on-tertiary-container); font-weight: 700; font-size: 14px; padding: 8px 16px 8px 12px; border-radius: var(--shape-full); }
+    .eyebrow .icon { width: 20px; height: 20px; }
+    h1 { font-size: clamp(48px, 7.4vw, 96px); line-height: .94; font-weight: 900; font-stretch: 118%; letter-spacing: -.035em; margin: 24px 0 24px; }
+    h1 .accent { color: var(--primary); display: block; }
+    .lede { font-size: clamp(18px, 1.8vw, 21px); color: var(--on-surface-variant); max-width: 34ch; margin: 0 0 36px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; padding-bottom: 64px; }
+    .hero-art { position: relative; align-self: end; height: 100%; min-height: 560px; }
+    .blob { position: absolute; }
+    .blob-a { width: 560px; height: 560px; right: -120px; top: 20px; background: var(--primary-container); animation: spin 60s linear infinite; }
+    .blob-b { width: 150px; height: 150px; left: 4%; top: 12%; background: var(--tertiary); animation: spin 30s linear infinite reverse; }
+    .blob-c { width: 90px; height: 90px; right: 8%; top: 4%; background: #ffb0c8; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .phone { position: absolute; bottom: -40px; width: 270px; aspect-ratio: 9 / 16; border-radius: 36px; padding: 9px; background: #08070c; box-shadow: 0 30px 60px rgba(0,0,0,.45); transition: transform .6s var(--spring-default); }
+    .phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 28px; }
+    .phone-1 { left: 12%; transform: rotate(-6deg); z-index: 2; }
+    .phone-2 { left: 48%; bottom: 10px; transform: rotate(5deg); }
+    .hero-card:hover .phone-1 { transform: rotate(-9deg) translateY(-14px); }
+    .hero-card:hover .phone-2 { transform: rotate(8deg) translateY(-24px); }
+
+    /* Sections */
+    section { padding: 96px 0 0; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 40px; margin-bottom: 40px; }
+    h2 { font-size: clamp(36px, 5vw, 60px); line-height: 1; font-weight: 850; font-stretch: 115%; letter-spacing: -.03em; margin: 0; }
+    .section-head p { color: var(--on-surface-variant); max-width: 44ch; margin: 0; font-size: 18px; }
+
+    /* Feature bento */
+    .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+    .tile { position: relative; overflow: hidden; border-radius: var(--shape-xl); padding: 32px; background: var(--surface-container); transition: border-radius .5s var(--spring-default), transform .5s var(--spring-default); }
+    .tile:hover { border-radius: var(--shape-xxl); transform: translateY(-4px); }
+    .tile h3 { font-size: 25px; line-height: 1.15; font-weight: 800; font-stretch: 108%; letter-spacing: -.01em; margin: 24px 0 10px; }
+    .tile p { margin: 0; color: var(--on-surface-variant); }
+    .tile .mark { width: 64px; height: 64px; display: grid; place-items: center; transition: transform .6s var(--spring-fast); }
+    .tile:hover .mark { transform: rotate(40deg) scale(1.06); }
+    .tile:hover .mark .icon { transform: rotate(-40deg); }
+    .tile .mark .icon { width: 30px; height: 30px; transition: transform .6s var(--spring-fast); }
+    .w3 { grid-column: span 3; } .w2 { grid-column: span 2; } .w4 { grid-column: span 4; }
+    .t-primary { background: var(--primary-container); color: var(--on-primary-container); }
+    .t-primary p { color: var(--on-primary-container); opacity: .86; }
+    .t-primary .mark { background: var(--primary); color: var(--on-primary); }
+    .t-tertiary { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+    .t-tertiary p { color: var(--on-tertiary-container); opacity: .86; }
+    .t-tertiary .mark { background: var(--tertiary); color: var(--on-tertiary); }
+    .t-plain .mark { background: var(--secondary-container); color: var(--on-secondary-container); }
+    .big-num { position: absolute; right: 28px; top: 4px; font-size: 140px; font-weight: 1000; font-stretch: 151%; line-height: 1; color: var(--primary); opacity: .18; pointer-events: none; }
+    @media (max-width: 960px) { .big-num { font-size: 96px; } }
+
+    /* Steps */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: step; }
+    .step { background: var(--surface-container-low); border-radius: var(--shape-xl); padding: 32px; }
+    .step .num { width: 84px; height: 84px; display: grid; place-items: center; font-size: 38px; font-weight: 900; font-stretch: 125%; margin-bottom: 20px; }
+    .step:nth-child(1) .num { background: var(--primary); color: var(--on-primary); }
+    .step:nth-child(2) .num { background: var(--tertiary); color: var(--on-tertiary); }
+    .step:nth-child(3) .num { background: #ffb0c8; color: #5e1131; }
+    .step h3 { font-size: 24px; font-weight: 800; margin: 0 0 8px; }
+    .step p { margin: 0; color: var(--on-surface-variant); }
+
+    /* Privacy band */
+    .band { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; background: var(--tertiary-container); color: var(--on-tertiary-container); border-radius: var(--shape-xxl); padding: 56px; }
+    .band .mark { width: 140px; height: 140px; display: grid; place-items: center; background: var(--tertiary); color: var(--on-tertiary); }
+    .band .mark .icon { width: 56px; height: 56px; }
+    .band h2 { color: #fff; margin-bottom: 18px; }
+    .band ul { margin: 0 0 20px; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .band li { display: flex; gap: 12px; align-items: start; }
+    .band li .icon { width: 22px; height: 22px; margin-top: 3px; color: var(--tertiary); }
+    .band a { color: #fff; font-weight: 700; }
+
+    /* FAQ */
+    .faq { display: grid; gap: 8px; max-width: 900px; }
+    details { background: var(--surface-container); border-radius: var(--shape-lg); transition: border-radius .4s var(--spring-default), background .2s var(--effects); }
+    details:first-child { border-top-left-radius: var(--shape-xl); border-top-right-radius: var(--shape-xl); }
+    details:last-child { border-bottom-left-radius: var(--shape-xl); border-bottom-right-radius: var(--shape-xl); }
+    details[open] { background: var(--surface-container-high); border-radius: var(--shape-xl); }
+    summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 28px; font-weight: 700; font-size: 19px; }
+    summary::-webkit-details-marker { display: none; }
+    summary .chev { width: 40px; height: 40px; display: grid; place-items: center; border-radius: var(--shape-full); background: var(--surface-container-highest); transition: transform .4s var(--spring-fast), border-radius .4s var(--spring-fast), background .2s; }
+    details[open] summary .chev { transform: rotate(180deg); background: var(--primary); color: var(--on-primary); border-radius: var(--shape-md); }
+    details p { margin: 0; padding: 0 28px 24px; color: var(--on-surface-variant); max-width: 70ch; }
+    details code { background: var(--surface-container-highest); padding: 1px 7px; border-radius: 8px; font-size: .9em; }
+
+    @media (max-width: 960px) {
+      .hero-card { grid-template-columns: 1fr; padding: 48px 32px 0; }
+      .actions { padding-bottom: 8px; }
+      .hero-art { min-height: 460px; }
+      .blob-a { width: 460px; height: 460px; right: -80px; top: 10px; }
+      .phone { width: 220px; }
+      .phone-1 { left: 6%; } .phone-2 { left: auto; right: 6%; }
+      .bento { grid-template-columns: 1fr 1fr; }
+      .w2, .w3, .w4 { grid-column: span 1; }
+      .wide-sm { grid-column: span 2; }
+      .steps { grid-template-columns: 1fr; }
+      .band { grid-template-columns: 1fr; padding: 40px 32px; }
+      .band .mark { width: 104px; height: 104px; }
+    }
+    @media (max-width: 600px) {
+      .hero { padding-top: 16px; }
+      .hero-card { padding: 36px 22px 0; border-radius: var(--shape-xl); }
+      .hero-art { min-height: 380px; }
+      .phone { width: 172px; border-radius: 28px; padding: 7px; }
+      .phone img { border-radius: 22px; }
+      .phone-1 { left: 0; } .phone-2 { right: 0; }
+      .blob-a { width: 360px; height: 360px; }
+      .blob-b { width: 90px; height: 90px; }
+      .btn { height: 52px; padding: 0 22px; font-size: 16px; }
+      .bento { grid-template-columns: 1fr; }
+      .wide-sm { grid-column: span 1; }
+      .tile { padding: 26px; }
+      section { padding-top: 72px; }
+      summary { padding: 18px 20px; font-size: 17px; }
+      details p { padding: 0 20px 20px; }
+    }
   </style>
 </head>
 <body>
-  <h1>LinkAdvance</h1>
-  <p>LinkAdvance is a GBA-compatible emulator for Android with online and Wi-Fi link-cable play. It ships with no games: you load your own legally obtained files.</p>
-  <h2>Policies</h2>
-  <ul>
-    <li><a href="privacy-policy.html">Privacy policy</a></li>
-    <li><a href="delete-account.html">How to delete your LinkAdvance account</a></li>
-  </ul>
-  <h2>Open-source components</h2>
-  <p>LinkAdvance uses the <a href="https://mgba.io/">mGBA</a> 0.10.5 emulator core by Jeffrey Pfau, licensed under the <a href="https://www.mozilla.org/en-US/MPL/2.0/">Mozilla Public License 2.0</a>. The complete source code of the mGBA version shipped in the app is available at <a href="https://github.com/kieranearth/linkadvance-public/tree/main/mgba-0.10.5">github.com/kieranearth/linkadvance-public</a>.</p>
-  <p style="margin-top:40px;font-size:13px;color:#666">© 2026 LinkAdvance. All rights reserved. The mGBA source code linked above is licensed separately under the Mozilla Public License 2.0.</p>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></symbol>
+    <symbol id="i-group" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></symbol>
+    <symbol id="i-game" viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></symbol>
+  </svg>
+
+  <header class="top-bar" id="top">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/icon-192.png" alt="" width="40" height="40">LinkAdvance</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#features">Features</a>
+        <a class="hide-sm" href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div class="hero-card">
+        <div>
+          <span class="eyebrow"><svg class="icon"><use href="#i-link"/></svg>Link play for Android</span>
+          <h1>Link up. <span class="accent">Play together.</span></h1>
+          <p class="lede">LinkAdvance is a handheld emulator built for link play. Connect with a friend across the internet or on the same Wi-Fi, just like plugging in a cable.</p>
+          <div class="actions">
+            <span class="btn btn-filled" aria-disabled="true">Google Play <span class="badge">Coming soon</span></span>
+            <a class="btn btn-tonal" href="#how">How it works <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="blob blob-a shape s-cookie12"></div>
+          <div class="blob blob-b shape s-clover4"></div>
+          <div class="blob blob-c shape s-sunny8"></div>
+          <div class="phone phone-2"><img src="assets/screen-link.webp" alt="" width="540" height="960"></div>
+          <div class="phone phone-1"><img src="assets/screen-games.webp" alt="" width="540" height="960"></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Made for<br>linking</h2>
+          <p>Everything a link cable did, without the cable. Pick a friend, tap Link, and both phones start in sync.</p>
+        </div>
+        <div class="bento">
+          <article class="tile t-primary w4 wide-sm">
+            <div class="mark shape s-cookie9"><svg class="icon"><use href="#i-link"/></svg></div>
+            <h3>Link over the internet</h3>
+            <p>Phones connect directly to each other, peer to peer. Gameplay never goes through our servers, so linking stays fast and private.</p>
+            <span class="big-num" aria-hidden="true">P2P</span>
+          </article>
+          <article class="tile t-plain w2">
+            <div class="mark shape s-flower6"><svg class="icon"><use href="#i-wifi"/></svg></div>
+            <h3>Same room, same Wi-Fi</h3>
+            <p>Sitting together? Link over local Wi-Fi with no account needed.</p>
+          </article>
+          <article class="tile t-plain w2">
+            <div class="mark shape s-clover4"><svg class="icon"><use href="#i-group"/></svg></div>
+            <h3>Up to 4 players</h3>
+            <p>Open a room and share the code to link three or four phones at once.</p>
+          </article>
+          <article class="tile t-tertiary w2">
+            <div class="mark shape s-sunny8"><svg class="icon"><use href="#i-bell"/></svg></div>
+            <h3>Friends and link requests</h3>
+            <p>Add friends by @username or Friend Code. Ask an offline friend to link and they get a notification.</p>
+          </article>
+          <article class="tile t-plain w2">
+            <div class="mark shape s-cookie12"><svg class="icon"><use href="#i-history"/></svg></div>
+            <h3>Saves kept safe</h3>
+            <p>Your last five saves are backed up before every link, and you can export saves to your own Google Drive.</p>
+          </article>
+          <article class="tile t-plain w3 wide-sm">
+            <div class="mark shape s-cookie9"><svg class="icon"><use href="#i-game"/></svg></div>
+            <h3>Controls that fit your hands</h3>
+            <p>Portrait and landscape layouts, turbo buttons, rewind and fast forward. Apply IPS, UPS and BPS patches to your games.</p>
+          </article>
+          <article class="tile t-primary w3 wide-sm">
+            <div class="mark shape s-flower6"><svg class="icon"><use href="#i-arrow"/></svg></div>
+            <h3>Pick up where you left off</h3>
+            <p>Point LinkAdvance at a folder and new games appear on their own. Recently played games sit right at the top.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Three steps<br>to link</h2>
+          <p>Playing on your own or over Wi-Fi needs no account. Sign in with Google only when you want friends and online linking.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="num shape s-cookie9">1</div>
+            <h3>Add your games</h3>
+            <p>Load your own legally obtained game files, or pick a folder. An original demo game is included so you can try it straight away.</p>
+          </div>
+          <div class="step">
+            <div class="num shape s-clover4">2</div>
+            <h3>Find your friend</h3>
+            <p>Add them by @username or Friend Code, share a room code, or link over the same Wi-Fi.</p>
+          </div>
+          <div class="step">
+            <div class="num shape s-sunny8">3</div>
+            <h3>Tap Link</h3>
+            <p>Both phones swap saves and start together, frame by frame in sync, just like a real cable.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="wrap">
+        <div class="band">
+          <div class="mark shape s-cookie12" aria-hidden="true"><svg class="icon"><use href="#i-lock"/></svg></div>
+          <div>
+            <h2>Private by default</h2>
+            <ul>
+              <li><svg class="icon"><use href="#i-check"/></svg>Your games and saves stay on your phone. Game files are never uploaded.</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Only your @username is public. Your name, email and photo are not shown to other players.</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Block or report any player, and delete your account from Settings at any time.</li>
+            </ul>
+            <a href="privacy-policy.html">Read the privacy policy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-head"><h2>Questions</h2></div>
+        <div class="faq">
+          <details>
+            <summary>Does LinkAdvance come with games?<span class="chev"><svg class="icon"><use href="#i-expand"/></svg></span></summary>
+            <p>No. Apart from an original demo game made for LinkAdvance, no games are included. You load your own legally obtained game files, such as copies of cartridges you own.</p>
+          </details>
+          <details>
+            <summary>Which files can I play?<span class="chev"><svg class="icon"><use href="#i-expand"/></svg></span></summary>
+            <p>LinkAdvance plays <code>.gba</code>, <code>.gbc</code> and <code>.gb</code> files, and keeps their <code>.sav</code> saves. Optional <code>.ips</code>, <code>.ups</code> and <code>.bps</code> patches can be applied from a game's settings.</p>
+          </details>
+          <details>
+            <summary>Does my friend need LinkAdvance too?<span class="chev"><svg class="icon"><use href="#i-expand"/></svg></span></summary>
+            <p>Yes. Every player needs LinkAdvance on their own Android phone and their own copy of the game.</p>
+          </details>
+          <details>
+            <summary>Do I need an account?<span class="chev"><svg class="icon"><use href="#i-expand"/></svg></span></summary>
+            <p>Only for friends, link requests and online rooms. Playing alone and linking over the same Wi-Fi work without signing in.</p>
+          </details>
+          <details>
+            <summary>How do I delete my account?<span class="chev"><svg class="icon"><use href="#i-expand"/></svg></span></summary>
+            <p>Go to Settings, then Delete account. If you no longer have the app, see <a href="delete-account.html">how to delete your LinkAdvance account</a>.</p>
+          </details>
+          <details>
+            <summary>Is LinkAdvance open source?<span class="chev"><svg class="icon"><use href="#i-expand"/></svg></span></summary>
+            <p>The app is not, but it is built on the open-source <a href="https://mgba.io/">mGBA</a> 0.10.5 core by Jeffrey Pfau, licensed under the <a href="https://www.mozilla.org/en-US/MPL/2.0/">Mozilla Public License 2.0</a>. The full source of the mGBA version in the app is <a href="https://github.com/kieranearth/linkadvance-public/tree/main/mgba-0.10.5">published on GitHub</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <nav class="footer-links" aria-label="Footer">
+        <a href="privacy-policy.html">Privacy policy</a>
+        <a href="delete-account.html">Delete your account</a>
+        <a href="https://github.com/kieranearth/linkadvance-public/tree/main/mgba-0.10.5">mGBA source code</a>
+      </nav>
+      <p>LinkAdvance is not affiliated with, endorsed by or sponsored by any console maker. All trademarks belong to their owners. LinkAdvance includes no copyrighted games or BIOS files.</p>
+      <p>© 2026 LinkAdvance. All rights reserved. The mGBA source code linked above is licensed separately under the Mozilla Public License 2.0. Roboto Flex is used under the SIL Open Font License 1.1.</p>
+    </div>
+  </footer>
+
+  <script>
+    const bar = document.querySelector('.top-bar');
+    addEventListener('scroll', () => bar.classList.toggle('scrolled', scrollY > 8), { passive: true });
+  </script>
 </body>
 </html>
