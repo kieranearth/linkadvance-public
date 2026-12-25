@@ -1,0 +1,36 @@
+Subject: GBA I/O: restore RCNT's link-pin bits exactly on load; dual: trace resyncs
+Series-Step: 8/19 (mgba_dual 1.6-os4)
+Origin: hanbang (this project)
+
+Outside GPIO mode the RCNT write-back during deserialization kept the
+low RCNT bits (SC/SD/SI/SO, maintained by the link logic) of the machine
+as it was before the load. Loading a state into a different timeline
+(RetroArch netplay join, or the savestate it sends after a CRC mismatch)
+therefore left RCNT different from the sender's, and the next CRC check
+failed again: a resync every check, forever. The state stores the live
+register, so restore it as is.
+
+The dual frontend's trace mode now hashes the states it produces and
+logs every load of a state it did not produce (netplay join / resync).
+
+Rebased onto mGBA 0.11.0 for LinkAdvance (frontend hunks removed).
+---
+diff --git a/src/gba/io.c b/src/gba/io.c
+index 4ab5d9f..02b2fcd 100644
+--- a/src/gba/io.c
++++ b/src/gba/io.c
+@@ -1068,6 +1068,14 @@ void GBAIODeserialize(struct GBA* gba, const struct GBASerializedState* state) {
+ 		gba->sio.mode = (enum GBASIOMode) (sioMode & 0xC);
+ 	}
+ 	GBASIOWriteRCNT(&gba->sio, gba->memory.io[GBA_REG(RCNT)]);
++	// Outside GPIO mode the write-back keeps the low RCNT bits (the
++	// SC/SD/SI/SO pin mirror the link logic maintains) from the machine
++	// *before* the load. The state stores the live register, so restore
++	// it exactly: a state loaded into a different timeline (netplay join
++	// or resync) must not inherit the old pins.
++	uint16_t rcnt;
++	LOAD_16(rcnt, GBA_REG_RCNT, state->io);
++	gba->sio.rcnt = rcnt;
+ 
+ 	LOAD_32(gba->bus, 0, &state->bus);
+ 	GBADMADeserialize(gba, state);
