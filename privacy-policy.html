@@ -16,23 +16,53 @@
   </header>
   <div class="doc-outer"><main class="doc">
   <h1>Privacy Policy — LinkAdvance</h1>
-  <p><strong>Last updated:</strong> December 22, 2026</p>
+  <p><strong>Last updated:</strong> December 26, 2026</p>
   <p>LinkAdvance is a handheld-compatible emulator for Android, built on the open-source mGBA core, with direct peer-to-peer (P2P) link-cable support. This policy explains what data the app handles and where it goes.</p>
+  <h2>Who is responsible for your data</h2>
+  <p>LinkAdvance is made by an independent developer in the United Kingdom, who is the data controller for the online features. The developer's name and contact email are on LinkAdvance's Google Play listing. Use that email for any privacy question, request or complaint.</p>
   <h2>1. Local Data</h2>
   <p>Your ROMs, optional <code>.ips</code>/<code>.ups</code>/<code>.bps</code> patches, <code>.sav</code> files, auto-resume save states, optional custom BIOS, and settings are stored locally on your device. LinkAdvance does not upload ROM, patch, or BIOS files. During a Link session, your <code>.sav</code> is sent directly between connected players for deterministic link emulation.</p>
   <h2>2. Optional Google Sign-In &amp; Firebase</h2>
   <p>If you sign in with Google, LinkAdvance stores your Google UID, chosen <code>@username</code>, Friend Code, friendships, players you block, and temporary WebRTC signaling metadata (including 2–4 player room codes) in Firebase Auth &amp; Cloud Firestore. Your <code>@username</code> is the only name other players see, and they can find you only by typing your exact <code>@username</code> or Friend Code (there is no player directory or partial search). Your Google account name, email address and photo stay in Firebase Authentication and on your phone: they are never shown to other players or stored in your public profile. Only your friends can see your online status and the game you're playing. If you report a player, the report (both user IDs, the reason and any details you type) is stored for the developer to review.</p>
-  <p>When you ask a friend to link, a short request (both user IDs, your name, the game you picked, and when you asked) is stored until they answer or dismiss it, or until it expires after 2 days. So you can be notified while the app is closed, each phone you sign in on stores a Firebase Cloud Messaging token in your account. Only you and our server can read it, and it is removed when you sign out or delete your account.</p>
+  <p>When you ask a friend to link, a short request (both user IDs, your name, the game you picked, and when you asked) is stored until they answer or dismiss it, or until it expires after 2 days. So you can be notified while the app is closed, each phone you sign in on stores a Firebase Cloud Messaging address (its Firebase Installation ID) in your account. Only you and our server can read it, and it is removed when you sign out or delete your account.</p>
   <p>To connect phones over the internet, WebRTC exchanges connection details called ICE candidates, which contain each phone's public and local IP addresses and ports. When you use rooms or friend invites, these are written briefly to Cloud Firestore so connected players can read them. They are readable only by the players in that signaling pair, carry an expiry time, and are deleted when the room closes, on the next app launch, or automatically by Firestore's time-to-live policy where enabled.</p>
   <h2>3. Optional Google Drive Save Sync</h2>
   <p>If you choose <strong>Drive Export</strong> or <strong>Drive Import</strong>, LinkAdvance requests only the minimal <code>drive.file</code> scope to access its own <strong>LinkAdvance Saves</strong> folder and <code>.sav</code> files. LinkAdvance cannot see or modify any other files in your Google Drive.</p>
   <h2>4. Direct P2P &amp; Wi-Fi LAN</h2>
-  <p>Gameplay inputs and in-session quick-status messages travel directly phone-to-phone (or host-relayed in 3–4 player rooms) via WebRTC DataChannels (assisted by Google and Cloudflare public STUN servers, or an optional custom TURN relay you configure) or local Wi-Fi sockets — never stored on our servers.</p>
+  <p>Gameplay inputs and in-session quick-status messages travel directly phone-to-phone (or host-relayed in 3–4 player rooms) via WebRTC DataChannels (assisted by Google and Cloudflare public STUN servers, or an optional custom TURN relay you configure) or local Wi-Fi sockets — never stored on our servers. Links over the internet are encrypted. Links over local Wi-Fi are not, so use a network you trust.</p>
+  <p>Chat during a Link is a set of ready-made messages. If you link with a friend from your friends list, you can also type short messages. They go to your friend's phone and are not stored on our servers, so we can't read them.</p>
   <h2>4a. Box Art</h2>
   <p>If <strong>Box art</strong> is enabled (<strong>Settings → Emulator features</strong>), LinkAdvance downloads cover images from the public <code>libretro-thumbnails</code> repository on GitHub (<code>raw.githubusercontent.com</code>). The request contains only the game's file name; nothing else about you or your games is sent. Turn the setting off at any time to stop these requests.</p>
+  <h2>4b. Relay for Internet Links</h2>
+  <p>When you're signed in, LinkAdvance asks our Cloud Function for a temporary login to a relay server run by Cloudflare (Cloudflare Realtime TURN). The function records only how many logins your account requested in the last hour, to stop abuse. If your phone and your friend's can't connect directly, for example on some mobile networks, the Link's traffic passes through the relay. That traffic stays end-to-end encrypted by WebRTC, so Cloudflare can't read it. Cloudflare processes only the connection details needed to run the relay, such as IP addresses, ports and timing.</p>
   <h2>5. Account &amp; Data Deletion</h2>
-  <p>You can permanently delete your cloud profile, <code>@username</code>, Friend Code, friendships, link requests, notification tokens, and Firebase Auth account directly in the app via <strong>Settings → Delete account</strong>. If you no longer have the app, follow <a href="delete-account.html">How to delete your LinkAdvance account</a>. You can also remove the <strong>LinkAdvance Saves</strong> folder from Google Drive at any time.</p>
-  <p><a href="./">LinkAdvance home</a> · <a href="delete-account.html">Delete your account</a> · <a href="https://github.com/kieranearth/linkadvance-public/tree/main/mgba-0.10.5">mGBA source code</a></p>
+  <p>You can permanently delete your cloud profile, <code>@username</code>, Friend Code, friendships, link requests, notification addresses, and Firebase Auth account directly in the app via <strong>Settings → Delete account</strong>. If you no longer have the app, follow <a href="delete-account.html">How to delete your LinkAdvance account</a>. You can also remove the <strong>LinkAdvance Saves</strong> folder from Google Drive at any time.</p>
+  <h2>6. Why we may use this data</h2>
+  <ul>
+    <li><strong>To provide what you asked for</strong> (performing our agreement with you): your account, <code>@username</code>, friends, invites, link requests, room codes and connection details.</li>
+    <li><strong>Our legitimate interest in keeping players safe and the service working:</strong> blocks, reports and the relay login counter.</li>
+    <li><strong>Your permission:</strong> notifications and Google Drive access. You can withdraw it at any time in Android's settings or your Google account.</li>
+  </ul>
+  <p>We don't sell your data, show ads, use analytics or tracking, or make automated decisions about you.</p>
+  <h2>7. How long data is kept</h2>
+  <ul>
+    <li>Account, friends, blocks and notification address: until you delete them or your account.</li>
+    <li>Room and connection details: they expire 24 hours after they are created, and are usually deleted sooner, when the room closes.</li>
+    <li>Link requests: up to 2 days.</li>
+    <li>Relay login counter: it expires a day after it starts.</li>
+    <li>Reports: as long as needed to deal with abuse.</li>
+  </ul>
+  <p>Expired records can take a short while longer to be cleared from the database.</p>
+  <h2>8. Who else handles data, and where</h2>
+  <p>Google (Firebase and, if you use it, Google Drive) stores and processes the online data for us. Cloudflare runs the relay. GitHub serves box art. They may process data outside your country, including in the United States, using the legal safeguards for international transfers described in their own data-processing terms. When you link over the internet, the other player's phone receives your IP address, because the phones connect to each other.</p>
+  <h2>9. Your rights</h2>
+  <p>Depending on where you live (including the UK, the European Economic Area, Brazil and several US states), you can ask to see, correct, delete, restrict or get a copy of your data, and object to how it is used. Write to the email on the Google Play listing. We reply within one month, and using your rights is free.</p>
+  <p>If you're unhappy with how your data is handled, please email us with the subject "Data protection complaint". We'll confirm we've received it within 30 days, look into it, and tell you the result. You can also complain to your data protection authority at any time. In the UK that's the Information Commissioner's Office (<a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a>).</p>
+  <h2>10. Age</h2>
+  <p>Online features are for people aged 13 or over, or the minimum age to have a Google account in your country if that is higher. LinkAdvance is not designed for children. If you think a younger child has an account, email us and we'll delete it.</p>
+  <h2>11. Changes</h2>
+  <p>We'll update this page and its date when the app's use of data changes, and tell you in the app before any significant change.</p>
+  <p><a href="./">LinkAdvance home</a> · <a href="delete-account.html">Delete your account</a> · <a href="https://github.com/kieranearth/linkadvance-public/tree/main/mgba-0.11.0">mGBA source code</a></p>
   <p style="margin-top:40px;font-size:13px;color:#666">© 2026 LinkAdvance. All rights reserved.</p>
   </main></div>
 </body>
