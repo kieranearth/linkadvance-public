@@ -20,7 +20,7 @@
 
   <h2>Delete it in the app</h2>
   <ol>
-    <li>Open LinkAdvance and go to <strong>Settings</strong>.</li>
+    <li>Open LinkAdvance and go to <strong>Settings → Account &amp; About</strong>.</li>
     <li>Tap <strong>Delete account</strong> and confirm.</li>
   </ol>
   <p>This deletes your account straight away.</p>
@@ -37,8 +37,8 @@
   </ul>
   <h2>What is kept</h2>
   <p>Reports you filed about other players, or that others filed about you, are kept so the developer can review abuse. They contain only user IDs, a reason and any details typed in.</p>
-  <p>Temporary room and connection signaling data (which includes IP addresses) is not tied to your account and expires on its own after a session ends. Apart from these, nothing is kept on LinkAdvance's servers after deletion. ROMs, save files and settings live only on your phone and are removed when you uninstall the app. Save backups you exported to Google Drive are in your own <strong>LinkAdvance Saves</strong> folder, which you can delete in Google Drive.</p>
-  <p>A counter of how many times your account asked for the relay (user ID, count and time only) expires an hour after it starts.</p>
+  <p>Temporary room and connection signaling data (which includes IP addresses) is not tied to your account and expires on its own after a session ends. Apart from these and the short-lived rate-limit records below, nothing is kept on LinkAdvance's servers after deletion. ROMs, save files, custom skins, custom cover art and settings live only on your phone and are removed when you uninstall the app. Save backups you exported to Google Drive are in your own <strong>LinkAdvance Saves</strong> folder, which you can delete in Google Drive.</p>
+  <p>Two short-lived, server-only abuse-prevention records are not synchronously deleted when you delete your account and expire automatically via Firestore's time-to-live (TTL) policy: a relay login counter (<code>turnUsage/{uid}</code>: user ID, count and window timestamp, expiring 1 hour after it starts) and a directory rate-limit record (<code>directoryUsage/{uid}</code>: rolling 24-hour lookup, rename and friend-request timestamps plus recent friend-request recipient user IDs, expiring 24 hours after the last update).</p>
   <p><a href="./">LinkAdvance home</a> · <a href="privacy-policy.html">Privacy policy</a></p>
   <p style="margin-top:40px;font-size:13px;color:#666">© 2026 LinkAdvance. All rights reserved.</p>
   </main></div>
